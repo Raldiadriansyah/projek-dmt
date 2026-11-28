@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSliders();
     initCopyButtons();
     initRouteTabs();
+    initBookingModal();
 });
 
 /* ─────────────────────────────────────────────────────────────
@@ -274,3 +275,146 @@ function initCopyButtons() {
         });
     });
 }
+
+/* ─────────────────────────────────────────────────────────────
+   BOOKING MODAL
+   ─────────────────────────────────────────────────────────── */
+let _bookingTarif = 0;
+let _bookingDest  = '';
+let _bookingCorridor = '';
+
+function initBookingModal() {
+    // Open modal when any priced route card is clicked
+    document.querySelectorAll('[data-book-city]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const city = btn.getAttribute('data-book-city') || '';
+            const tarif = parseInt(btn.getAttribute('data-book-tarif') || '0', 10);
+            const corridor = btn.getAttribute('data-book-corridor') || '';
+            openBookingModal(city, tarif, corridor);
+        });
+    });
+
+    // Close modal on backdrop or cancel button click
+    document.getElementById('modal-backdrop')?.addEventListener('click', closeBookingModal);
+    document.querySelectorAll('[data-close-booking-modal]').forEach((btn) => {
+        btn.addEventListener('click', closeBookingModal);
+    });
+
+    // Submit booking to WhatsApp
+    document.getElementById('btn-send-booking')?.addEventListener('click', sendBookingToWA);
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeBookingModal();
+    });
+
+    // Update estimated total when pax changes
+    const paxEl = document.getElementById('book-pax');
+    if (paxEl) {
+        paxEl.addEventListener('change', updateTotalEstimate);
+    }
+}
+
+function openBookingModal(destination, tarif, corridor) {
+    _bookingDest     = destination;
+    _bookingTarif    = tarif;
+    _bookingCorridor = corridor;
+
+    document.getElementById('modal-destination').textContent = destination;
+    document.getElementById('modal-corridor').textContent    = corridor;
+    document.getElementById('modal-price').textContent       = 'Rp ' + tarif.toLocaleString('id-ID');
+
+    // Reset form fields
+    ['book-name', 'book-contact', 'book-date', 'book-time'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+    const paxEl = document.getElementById('book-pax');
+    if (paxEl) paxEl.value = '';
+
+    document.getElementById('total-estimate').classList.add('hidden');
+    document.getElementById('book-error').classList.add('hidden');
+
+    // Set min date to today (local timezone)
+    const dateEl = document.getElementById('book-date');
+    if (dateEl) {
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        dateEl.setAttribute('min', today);
+    }
+
+    const modal = document.getElementById('booking-modal');
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+
+    setTimeout(() => document.getElementById('book-name')?.focus(), 50);
+}
+
+function closeBookingModal() {
+    document.getElementById('booking-modal').classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+}
+
+function updateTotalEstimate() {
+    const pax   = parseInt(document.getElementById('book-pax')?.value || '0', 10);
+    const total = pax * _bookingTarif;
+    const totalEl = document.getElementById('total-estimate');
+    const totalPriceEl = document.getElementById('total-price');
+
+    if (pax > 0) {
+        totalPriceEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+        totalEl.classList.remove('hidden');
+    } else {
+        totalEl.classList.add('hidden');
+    }
+}
+
+function sendBookingToWA() {
+    const name    = document.getElementById('book-name')?.value.trim()    || '';
+    const contact = document.getElementById('book-contact')?.value.trim() || '';
+    const date    = document.getElementById('book-date')?.value            || '';
+    const time    = document.getElementById('book-time')?.value            || '';
+    const pax     = document.getElementById('book-pax')?.value             || '';
+    const errorEl = document.getElementById('book-error');
+
+    if (!name || !contact || !date || !time || !pax) {
+        errorEl.classList.remove('hidden');
+        return;
+    }
+    errorEl.classList.add('hidden');
+
+    const total = parseInt(pax, 10) * _bookingTarif;
+
+    const message = [
+        'PEMESANAN TIKET - CV. DAFFIN MANDIRI TRANS',
+        '',
+        '📍 Rute',
+        `Pekanbaru -> ${_bookingDest} (${_bookingCorridor})`,
+        '',
+        '👤 Nama Pemesan',
+        name,
+        '',
+        '📞 Kontak',
+        contact,
+        '',
+        '📅 Tanggal Keberangkatan',
+        date,
+        '',
+        '🕒 Jam Keberangkatan',
+        `${time} WIB`,
+        '',
+        '💺 Jumlah',
+        `${pax} Orang`,
+        '',
+        '💵 Estimasi Total',
+        `Rp ${total.toLocaleString('id-ID')} (Rp ${_bookingTarif.toLocaleString('id-ID')}/kursi)`,
+    ].join('\n');
+
+    const waUrl = 'https://wa.me/6282285409249?text=' + encodeURIComponent(message);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    closeBookingModal();
+}
+
+window.openBookingModal = openBookingModal;
+window.closeBookingModal = closeBookingModal;
+window.sendBookingToWA = sendBookingToWA;

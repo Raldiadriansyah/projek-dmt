@@ -9,6 +9,7 @@
     <meta name="author" content="CV. Daffin Mandiri Trans">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="{{ url('/') }}">
+    <link rel="icon" type="image/jpg" href="{{ asset('images/logo.jpg') }}">
 
     <!-- Open Graph / WhatsApp / Social Preview -->
     <meta property="og:type" content="website">
@@ -252,33 +253,36 @@
                 </div>
 
                 @php
+                    // Rute + tarif (null = hub admin, angka = ribuan rupiah per kursi)
                     $lintasSumatra = [
-                        'Pekanbaru',
-                        'Duri',
-                        'U. Tanjung',
-                        'B. Batu',
-                        'Kota Pinang',
-                        'Aek Nabara',
-                        'Ranto Prapat',
-                        'Aek Kanopan',
-                        'Kisaran',
-                        'T. Tinggi',
-                        'Medan',
-                        'Aceh',
+                        ['city' => 'Pekanbaru',      'tarif' => null],
+                        ['city' => 'Duri',           'tarif' => null],
+                        ['city' => 'Ujung Tanjung',  'tarif' => null],
+                        ['city' => 'Bagan Batu',     'tarif' => 200000],
+                        ['city' => 'Kota Pinang',    'tarif' => 250000],
+                        ['city' => 'Aek Nabara',     'tarif' => null],
+                        ['city' => 'Ranto Prapat',   'tarif' => 250000],
+                        ['city' => 'Aek Kanopan',    'tarif' => null],
+                        ['city' => 'Kisaran',        'tarif' => 300000],
+                        ['city' => 'Tebing Tinggi',  'tarif' => null],
+                        ['city' => 'Stabat',         'tarif' => 450000],
+                        ['city' => 'Medan',          'tarif' => 350000],
+                        ['city' => 'Binjai',         'tarif' => 400000],
+                        ['city' => 'Banda Aceh',     'tarif' => 700000],
                     ];
 
                     $lintasTimur = [
-                        'Pekanbaru',
-                        'Kerinci',
-                        'Sorek',
-                        'Rengat',
-                        'Belilas',
-                        'Kritang',
-                        'Selensen',
-                        'Jambi',
-                        'Sungai Lilin',
-                        'Palembang',
-                        'Lampung',
+                        ['city' => 'Pekanbaru',    'tarif' => null],
+                        ['city' => 'Kerinci',      'tarif' => null],
+                        ['city' => 'Sorek',        'tarif' => null],
+                        ['city' => 'Rengat',       'tarif' => null],
+                        ['city' => 'Belilas',      'tarif' => null],
+                        ['city' => 'Kritang',      'tarif' => null],
+                        ['city' => 'Selensen',     'tarif' => null],
+                        ['city' => 'Jambi',        'tarif' => 250000],
+                        ['city' => 'Sungai Lilin', 'tarif' => null],
+                        ['city' => 'Palembang',    'tarif' => 450000],
+                        ['city' => 'Lampung',      'tarif' => 700000],
                     ];
                 @endphp
 
@@ -288,9 +292,12 @@
                     <div data-route-panel="sumatra" class="reveal rounded-3xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
                         <div class="bg-gradient-to-r from-[#071e4f] via-[#0a2f78] to-[#0e4da4] px-5 sm:px-7 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                
+                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-yellow-400 text-[#071e4f] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">Jalur Utara</span>
+                                    <span class="text-xs font-semibold text-sky-200">Pekanbaru ⇄ Aceh</span>
+                                </div>
                                 <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide">Lintas Sumatra</h3>
-                                <p class="text-xs sm:text-sm text-sky-100/90 mt-1">Melayani rute Riau, Sumatera Utara, hingga Aceh dengan nyaman, aman, dan tepat waktu.</p>
+                                <p class="text-xs sm:text-sm text-sky-100/90 mt-1">Melayani rute Riau, Sumatera Utara, hingga Aceh. Semua titik berangkat dari Pekanbaru.</p>
                             </div>
                             <a href="https://wa.me/6282285409249?text=Halo%20Admin%20DMT%2C%20saya%20ingin%20tanya%20jadwal%20keberangkatan%20rute%20Lintas%20Sumatra."
                                target="_blank" rel="noopener noreferrer"
@@ -299,17 +306,47 @@
                                 <span>→</span>
                             </a>
                         </div>
-                        <div class="p-4 sm:p-6 space-y-3.5">
-                            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-                                <span>Rute perjalanan:</span>
-                                <span class="text-[#0e4da4] font-bold">Pekanbaru → Aceh</span>
-                            </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
-                                @foreach ($lintasSumatra as $city)
-                                    @php $isEndpoint = $loop->first || $loop->last; @endphp
-                                    <div class="rounded-2xl border {{ $isEndpoint ? 'border-blue-200 bg-blue-50/60' : 'border-slate-200/90 bg-slate-50/70' }} hover:border-[#0e4da4]/50 hover:bg-white hover:shadow-md transition-all duration-200 px-3.5 py-3.5 text-center">
-                                        <span class="block text-sm font-extrabold text-[#071e4f] truncate">{{ $city }}</span>
-                                    </div>
+                        <div class="p-4 sm:p-6">
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                                @foreach ($lintasSumatra as $stop)
+                                    @php $isHub = $stop['city'] === 'Pekanbaru'; @endphp
+                                    @if ($isHub)
+                                        {{-- skip Pekanbaru --}}
+                                    @elseif ($stop['tarif'])
+                                        <button type="button"
+                                            data-book-city="{{ $stop['city'] }}"
+                                            data-book-tarif="{{ $stop['tarif'] }}"
+                                            data-book-corridor="Lintas Sumatra"
+                                            class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-4 sm:p-5 transition-all duration-200 cursor-pointer text-left">
+                                            <div class="flex items-center gap-1.5 mb-3">
+                                                <span class="text-sm sm:text-base font-bold text-[#071e4f]">Pekanbaru</span>
+                                                <span class="text-base font-black text-slate-700">→</span>
+                                                <span class="text-sm sm:text-base font-bold text-[#071e4f]">{{ $stop['city'] }}</span>
+                                            </div>
+                                            <div class="w-full px-3 py-2 rounded-lg bg-slate-100 text-slate-600 text-sm font-semibold mb-3">
+                                                Rp {{ number_format($stop['tarif'], 0, ',', '.') }}  (Hari Biasa)
+                                            </div>
+                                            <div class="w-full flex items-center justify-center py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-sm font-extrabold transition-colors shadow-sm">
+                                                Pesan Sekarang
+                                            </div>
+                                        </button>
+                                    @else
+                                        <a href="https://wa.me/6282285409249?text={{ rawurlencode('Halo Admin DMT, saya ingin tanya tarif dan jadwal rute Pekanbaru ke ' . $stop['city'] . '.') }}"
+                                           target="_blank" rel="noopener noreferrer"
+                                           class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-4 sm:p-5 transition-all duration-200 text-left">
+                                            <div class="flex items-center gap-1.5 mb-3">
+                                                <span class="text-sm sm:text-base font-bold text-slate-500">Pekanbaru</span>
+                                                <span class="text-base font-black text-slate-400">→</span>
+                                                <span class="text-sm sm:text-base font-bold text-slate-500">{{ $stop['city'] }}</span>
+                                            </div>
+                                            <div class="w-full px-3 py-2 rounded-lg bg-slate-100 text-slate-400 text-sm font-semibold mb-3">
+                                                -
+                                            </div>
+                                            <div class="w-full flex items-center justify-center py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-sm font-extrabold transition-colors shadow-sm">
+                                                Hub Admin
+                                            </div>
+                                        </a>
+                                    @endif
                                 @endforeach
                             </div>
                         </div>
@@ -319,9 +356,12 @@
                     <div data-route-panel="timur" class="reveal rounded-3xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
                         <div class="bg-gradient-to-r from-[#071e4f] via-[#0a2f78] to-[#0e4da4] px-5 sm:px-7 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                             
+                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-yellow-400 text-[#071e4f] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">Jalur Selatan</span>
+                                    <span class="text-xs font-semibold text-sky-200">Pekanbaru ⇄ Lampung</span>
+                                </div>
                                 <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide">Lintas Timur</h3>
-                                <p class="text-xs sm:text-sm text-sky-100/90 mt-1">Menghubungkan Riau, Jambi, Sumatera Selatan, hingga Lampung dengan perjalanan yang tenang dan tepat waktu.</p>
+                                <p class="text-xs sm:text-sm text-sky-100/90 mt-1">Menghubungkan Riau, Jambi, Sumatera Selatan, hingga Lampung. Semua titik berangkat dari Pekanbaru.</p>
                             </div>
                             <a href="https://wa.me/6282285409249?text=Halo%20Admin%20DMT%2C%20saya%20ingin%20tanya%20jadwal%20keberangkatan%20rute%20Lintas%20Timur."
                                target="_blank" rel="noopener noreferrer"
@@ -330,17 +370,47 @@
                                 <span>→</span>
                             </a>
                         </div>
-                        <div class="p-4 sm:p-6 space-y-3.5">
-                            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-                                <span>Rute perjalanan:</span>
-                                <span class="text-[#0e4da4] font-bold">Pekanbaru → Lampung</span>
-                            </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
-                                @foreach ($lintasTimur as $city)
-                                    @php $isEndpoint = $loop->first || $loop->last; @endphp
-                                    <div class="rounded-2xl border {{ $isEndpoint ? 'border-blue-200 bg-blue-50/60' : 'border-slate-200/90 bg-slate-50/70' }} hover:border-[#0e4da4]/50 hover:bg-white hover:shadow-md transition-all duration-200 px-3.5 py-3.5 text-center">
-                                        <span class="block text-sm font-extrabold text-[#071e4f] truncate">{{ $city }}</span>
-                                    </div>
+                        <div class="p-4 sm:p-6">
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                                @foreach ($lintasTimur as $stop)
+                                    @php $isHub = $stop['city'] === 'Pekanbaru'; @endphp
+                                    @if ($isHub)
+                                        {{-- skip Pekanbaru --}}
+                                    @elseif ($stop['tarif'])
+                                        <button type="button"
+                                            data-book-city="{{ $stop['city'] }}"
+                                            data-book-tarif="{{ $stop['tarif'] }}"
+                                            data-book-corridor="Lintas Timur"
+                                            class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-4 sm:p-5 transition-all duration-200 cursor-pointer text-left">
+                                            <div class="flex items-center gap-1.5 mb-3">
+                                                <span class="text-sm sm:text-base font-bold text-[#071e4f]">Pekanbaru</span>
+                                                <span class="text-base font-black text-slate-700">→</span>
+                                                <span class="text-sm sm:text-base font-bold text-[#071e4f]">{{ $stop['city'] }}</span>
+                                            </div>
+                                            <div class="w-full px-3 py-2 rounded-lg bg-slate-100 text-slate-600 text-sm font-semibold mb-3">
+                                                Rp {{ number_format($stop['tarif'], 0, ',', '.') }}  (Hari Biasa)
+                                            </div>
+                                            <div class="w-full flex items-center justify-center py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-sm font-extrabold transition-colors shadow-sm">
+                                                Pesan Sekarang
+                                            </div>
+                                        </button>
+                                    @else
+                                        <a href="https://wa.me/6282285409249?text={{ rawurlencode('Halo Admin DMT, saya ingin tanya tarif dan jadwal rute Pekanbaru ke ' . $stop['city'] . '.') }}"
+                                           target="_blank" rel="noopener noreferrer"
+                                           class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-4 sm:p-5 transition-all duration-200 text-left">
+                                            <div class="flex items-center gap-1.5 mb-3">
+                                                <span class="text-sm sm:text-base font-bold text-slate-500">Pekanbaru</span>
+                                                <span class="text-base font-black text-slate-400">→</span>
+                                                <span class="text-sm sm:text-base font-bold text-slate-500">{{ $stop['city'] }}</span>
+                                            </div>
+                                            <div class="w-full px-3 py-2 rounded-lg bg-slate-100 text-slate-400 text-sm font-semibold mb-3">
+                                                -
+                                            </div>
+                                            <div class="w-full flex items-center justify-center py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-sm font-extrabold transition-colors shadow-sm">
+                                                Hub Admin
+                                            </div>
+                                        </a>
+                                    @endif
                                 @endforeach
                             </div>
                         </div>
@@ -367,6 +437,7 @@
                         <article class="snap-start shrink-0 w-[80%] sm:w-[47%] md:w-[32%] lg:w-auto lg:col-span-2 group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition bg-slate-900 aspect-[4/3] lg:aspect-auto">
                             <img src="{{ asset('images/city-pekanbaru.jpg') }}" alt="Masjid Agung An-Nur Pekanbaru" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#041232]/95 via-[#071e4f]/30 to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-yellow-400 text-[#071e4f] text-[10px] font-extrabold uppercase tracking-wider shadow">Hub Utama</span>
                             <div class="absolute bottom-3.5 left-4 right-4 text-white">
                                 <h4 class="text-base sm:text-xl font-extrabold uppercase tracking-wide">Pekanbaru</h4>
                                 <p class="text-[11px] sm:text-xs text-sky-200 font-medium">Masjid Agung An-Nur &bull; Hub Utama Sumatra</p>
@@ -707,6 +778,89 @@
             </div>
         </div>
     </footer>
+
+    <!-- =====================================================
+         BOOKING MODAL
+         ===================================================== -->
+    <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+         class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="absolute inset-0 bg-[#041232]/75 backdrop-blur-sm"></div>
+        <!-- Panel -->
+        <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#071e4f] to-[#0e4da4] px-6 py-5 text-white">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-sky-200 mb-0.5">Form Pemesanan Tiket</p>
+                        <h2 id="modal-title" class="text-lg sm:text-xl font-extrabold uppercase tracking-wide">
+                            Pekanbaru → <span id="modal-destination">-</span>
+                        </h2>
+                        <p class="text-xs text-sky-100/90 mt-1">Jalur: <span id="modal-corridor" class="font-bold text-yellow-400"></span></p>
+                    </div>
+                    <div class="shrink-0 text-right">
+                        <div class="text-xs font-semibold text-sky-200">Tarif/kursi</div>
+                        <div id="modal-price" class="text-lg font-extrabold text-yellow-400"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Form -->
+            <div class="p-6 space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="book-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Nama Pemesan <span class="text-red-500">*</span></label>
+                        <input id="book-name" type="text" placeholder="Nama lengkap Anda" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0e4da4] focus:border-transparent text-sm font-medium text-[#071e4f] placeholder:text-slate-400 transition">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="book-contact" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Nomor HP / WA <span class="text-red-500">*</span></label>
+                        <input id="book-contact" type="tel" placeholder="Contoh: 08xxxxxxxxxx" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0e4da4] focus:border-transparent text-sm font-medium text-[#071e4f] placeholder:text-slate-400 transition">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="book-date" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Tanggal Keberangkatan <span class="text-red-500">*</span></label>
+                        <input id="book-date" type="date" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0e4da4] focus:border-transparent text-sm font-medium text-[#071e4f] transition">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label for="book-time" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Jam Keberangkatan <span class="text-red-500">*</span></label>
+                        <input id="book-time" type="time" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0e4da4] focus:border-transparent text-sm font-medium text-[#071e4f] transition">
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <label for="book-pax" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Jumlah Penumpang <span class="text-red-500">*</span></label>
+                    <select id="book-pax" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#0e4da4] focus:border-transparent text-sm font-medium text-[#071e4f] transition">
+                        <option value="" disabled selected>Pilih jumlah penumpang</option>
+                        @for ($i = 1; $i <= 14; $i++)
+                            <option value="{{ $i }}">{{ $i }} Orang</option>
+                        @endfor
+                    </select>
+                </div>
+                <!-- Total estimate -->
+                <div id="total-estimate" class="hidden rounded-2xl bg-blue-50 border border-blue-200 px-4 py-3 flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-[#071e4f]">Estimasi Total</span>
+                    <span id="total-price" class="text-base font-extrabold text-[#0e4da4]"></span>
+                </div>
+                <!-- Validation message -->
+                <p id="book-error" class="hidden text-xs text-red-600 font-semibold">Harap isi semua kolom yang bertanda (*) terlebih dahulu.</p>
+                <!-- Buttons -->
+                <div class="flex gap-3 pt-1">
+                    <button type="button" data-close-booking-modal
+                        class="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-bold transition cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="button" id="btn-send-booking"
+                        class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition cursor-pointer shadow-md">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.87 11.87 0 005.74 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.88 9.88 0 01-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 01-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.45-4.44 9.87-9.88 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        <span>Pesan Sekarang</span>
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400 text-center leading-relaxed">Pemesanan akan dikirim ke WhatsApp admin DMT. Admin akan mengkonfirmasi ketersediaan kursi.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- =====================================================
          FLOATING WHATSAPP BUTTON (bottom-right)
