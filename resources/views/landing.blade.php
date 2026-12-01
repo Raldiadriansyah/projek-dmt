@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CV. Daffin Mandiri Trans (DMT) — Travel Executive Pekanbaru, Medan, Aceh, Jambi, Palembang &amp; Lampung</title>
-    <meta name="description" content="CV. Daffin Mandiri Trans (DMT) melayani Travel Executive resmi Lintas Sumatra & Lintas Timur rute Pekanbaru, Medan, Banda Aceh, Pangkalan Kerinci, Jambi, Palembang, hingga Lampung. Layanan antar jemput alamat dengan armada Hiace, Innova Reborn, Avanza, dan Sigra.">
-    <meta name="keywords" content="travel executive sumatra, travel lintas sumatra, travel lintas timur, travel pekanbaru medan, travel pekanbaru aceh, travel pekanbaru jambi, travel pekanbaru palembang, travel pekanbaru lampung, travel medan pekanbaru, travel aceh medan, travel palembang jambi, travel pangkalan kerinci, travel door to door sumatra, travel hiace sumatra, travel innova reborn sumatra, CV Daffin Mandiri Trans, DMT Travel">
+    <meta name="description" content="CV. Daffin Mandiri Trans (DMT) melayani Travel Executive resmi Lintas Sumatra &amp; Lintas Timur dari Pekanbaru ke Medan, Binjai, Stabat, Kisaran, Ranto Prapat, Kota Pinang, Bagan Batu, Banda Aceh, Jambi, Palembang, hingga Lampung. Pesan mudah via WhatsApp dengan armada Hiace, Innova Reborn, Avanza, dan Sigra.">
+    <meta name="keywords" content="travel executive sumatra, travel lintas sumatra, travel lintas timur, travel pekanbaru medan, ongkos travel pekanbaru medan, travel pekanbaru banda aceh, travel pekanbaru bagan batu, travel pekanbaru kota pinang, travel pekanbaru ranto prapat, travel pekanbaru kisaran, travel pekanbaru binjai, travel pekanbaru stabat, travel pekanbaru jambi, harga travel pekanbaru palembang, travel pekanbaru lampung, travel medan pekanbaru, travel aceh medan, travel palembang jambi, travel pangkalan kerinci, travel door to door sumatra, travel hiace sumatra, travel innova reborn sumatra, pesan travel pekanbaru, CV Daffin Mandiri Trans, DMT Travel">
     <meta name="author" content="CV. Daffin Mandiri Trans">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="{{ url('/') }}">
@@ -306,8 +306,8 @@
                                 <span>→</span>
                             </a>
                         </div>
-                        <div class="p-4 sm:p-6">
-                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="p-3 sm:p-6">
+                            <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
                                 @foreach ($lintasSumatra as $stop)
                                     @php $isHub = $stop['city'] === 'Pekanbaru'; @endphp
                                     @if ($isHub)
@@ -317,32 +317,28 @@
                                             data-book-city="{{ $stop['city'] }}"
                                             data-book-tarif="{{ $stop['tarif'] }}"
                                             data-book-corridor="Lintas Sumatra"
-                                            class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-4 sm:p-5 transition-all duration-200 cursor-pointer text-left">
-                                            <div class="flex items-center gap-1.5 mb-3">
-                                                <span class="text-sm sm:text-base font-bold text-[#071e4f]">Pekanbaru</span>
-                                                <span class="text-base font-black text-slate-700">→</span>
-                                                <span class="text-sm sm:text-base font-bold text-[#071e4f]">{{ $stop['city'] }}</span>
+                                            class="group h-full flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-3 sm:p-5 transition-all duration-200 cursor-pointer text-left min-w-0">
+                                            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-0.5 sm:gap-x-1.5 mb-2.5 sm:mb-3 min-w-0">
+                                                <span class="text-[11px] sm:text-base font-semibold sm:font-bold text-slate-500 sm:text-[#071e4f] inline-flex items-center gap-1">Pekanbaru <span class="text-slate-400 sm:text-slate-700 font-black">→</span></span>
+                                                <span class="text-sm sm:text-base font-extrabold text-[#071e4f] leading-snug break-words">{{ $stop['city'] }}</span>
                                             </div>
-                                            <div class="w-full px-3 py-2 rounded-lg bg-slate-100 text-slate-600 text-sm font-semibold mb-3">
-                                                Rp {{ number_format($stop['tarif'], 0, ',', '.') }}  (Hari Biasa)
+                                            <div class="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold mb-2.5 sm:mb-3">
+                                                <span>Rp {{ number_format($stop['tarif'], 0, ',', '.') }}</span>
+                                                <span class="block sm:inline text-[11px] sm:text-xs text-slate-500 font-medium">(Hari Biasa)</span>
                                             </div>
-                                            <div class="w-full flex items-center justify-center py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-sm font-extrabold transition-colors shadow-sm">
+                                            <div class="mt-auto w-full flex items-center justify-center py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-sm">
                                                 Pesan Sekarang
                                             </div>
                                         </button>
                                     @else
                                         <a href="https://wa.me/6282285409249?text={{ rawurlencode('Halo Admin DMT, saya ingin tanya tarif dan jadwal rute Pekanbaru ke ' . $stop['city'] . '.') }}"
                                            target="_blank" rel="noopener noreferrer"
-                                           class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-4 sm:p-5 transition-all duration-200 text-left">
-                                            <div class="flex items-center gap-1.5 mb-3">
-                                                <span class="text-sm sm:text-base font-bold text-slate-500">Pekanbaru</span>
-                                                <span class="text-base font-black text-slate-400">→</span>
-                                                <span class="text-sm sm:text-base font-bold text-slate-500">{{ $stop['city'] }}</span>
+                                           class="group h-full flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-3 sm:p-5 transition-all duration-200 text-left min-w-0">
+                                            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-0.5 sm:gap-x-1.5 mb-2.5 sm:mb-3 min-w-0">
+                                                <span class="text-[11px] sm:text-base font-semibold sm:font-bold text-slate-500 sm:text-[#071e4f] inline-flex items-center gap-1">Pekanbaru <span class="text-slate-400 sm:text-slate-500 font-black">→</span></span>
+                                                <span class="text-sm sm:text-base font-extrabold text-[#071e4f] leading-snug break-words">{{ $stop['city'] }}</span>
                                             </div>
-                                            <div class="w-full px-3 py-2 rounded-lg bg-slate-100 text-slate-400 text-sm font-semibold mb-3">
-                                                -
-                                            </div>
-                                            <div class="w-full flex items-center justify-center py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-sm font-extrabold transition-colors shadow-sm">
+                                            <div class="mt-auto w-full flex items-center justify-center py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-sm">
                                                 Hub Admin
                                             </div>
                                         </a>
@@ -370,8 +366,8 @@
                                 <span>→</span>
                             </a>
                         </div>
-                        <div class="p-4 sm:p-6">
-                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="p-3 sm:p-6">
+                            <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4">
                                 @foreach ($lintasTimur as $stop)
                                     @php $isHub = $stop['city'] === 'Pekanbaru'; @endphp
                                     @if ($isHub)
@@ -381,32 +377,28 @@
                                             data-book-city="{{ $stop['city'] }}"
                                             data-book-tarif="{{ $stop['tarif'] }}"
                                             data-book-corridor="Lintas Timur"
-                                            class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-4 sm:p-5 transition-all duration-200 cursor-pointer text-left">
-                                            <div class="flex items-center gap-1.5 mb-3">
-                                                <span class="text-sm sm:text-base font-bold text-[#071e4f]">Pekanbaru</span>
-                                                <span class="text-base font-black text-slate-700">→</span>
-                                                <span class="text-sm sm:text-base font-bold text-[#071e4f]">{{ $stop['city'] }}</span>
+                                            class="group h-full flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-3 sm:p-5 transition-all duration-200 cursor-pointer text-left min-w-0">
+                                            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-0.5 sm:gap-x-1.5 mb-2.5 sm:mb-3 min-w-0">
+                                                <span class="text-[11px] sm:text-base font-semibold sm:font-bold text-slate-500 sm:text-[#071e4f] inline-flex items-center gap-1">Pekanbaru <span class="text-slate-400 sm:text-slate-700 font-black">→</span></span>
+                                                <span class="text-sm sm:text-base font-extrabold text-[#071e4f] leading-snug break-words">{{ $stop['city'] }}</span>
                                             </div>
-                                            <div class="w-full px-3 py-2 rounded-lg bg-slate-100 text-slate-600 text-sm font-semibold mb-3">
-                                                Rp {{ number_format($stop['tarif'], 0, ',', '.') }}  (Hari Biasa)
+                                            <div class="w-full px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold mb-2.5 sm:mb-3">
+                                                <span>Rp {{ number_format($stop['tarif'], 0, ',', '.') }}</span>
+                                                <span class="block sm:inline text-[11px] sm:text-xs text-slate-500 font-medium">(Hari Biasa)</span>
                                             </div>
-                                            <div class="w-full flex items-center justify-center py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-sm font-extrabold transition-colors shadow-sm">
+                                            <div class="mt-auto w-full flex items-center justify-center py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-sm">
                                                 Pesan Sekarang
                                             </div>
                                         </button>
                                     @else
                                         <a href="https://wa.me/6282285409249?text={{ rawurlencode('Halo Admin DMT, saya ingin tanya tarif dan jadwal rute Pekanbaru ke ' . $stop['city'] . '.') }}"
                                            target="_blank" rel="noopener noreferrer"
-                                           class="group flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-4 sm:p-5 transition-all duration-200 text-left">
-                                            <div class="flex items-center gap-1.5 mb-3">
-                                                <span class="text-sm sm:text-base font-bold text-slate-500">Pekanbaru</span>
-                                                <span class="text-base font-black text-slate-400">→</span>
-                                                <span class="text-sm sm:text-base font-bold text-slate-500">{{ $stop['city'] }}</span>
+                                           class="group h-full flex flex-col bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-lg rounded-2xl p-3 sm:p-5 transition-all duration-200 text-left min-w-0">
+                                            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-0.5 sm:gap-x-1.5 mb-2.5 sm:mb-3 min-w-0">
+                                                <span class="text-[11px] sm:text-base font-semibold sm:font-bold text-slate-500 sm:text-[#071e4f] inline-flex items-center gap-1">Pekanbaru <span class="text-slate-400 sm:text-slate-500 font-black">→</span></span>
+                                                <span class="text-sm sm:text-base font-extrabold text-[#071e4f] leading-snug break-words">{{ $stop['city'] }}</span>
                                             </div>
-                                            <div class="w-full px-3 py-2 rounded-lg bg-slate-100 text-slate-400 text-sm font-semibold mb-3">
-                                                -
-                                            </div>
-                                            <div class="w-full flex items-center justify-center py-2.5 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-sm font-extrabold transition-colors shadow-sm">
+                                            <div class="mt-auto w-full flex items-center justify-center py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl bg-emerald-500 group-hover:bg-emerald-400 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-sm">
                                                 Hub Admin
                                             </div>
                                         </a>
